@@ -62,7 +62,7 @@ const category = document.getElementById("category");
 
 function contactWhatsApp(name, price) {
 
-    const phone = "6281234567890"; // Replace with your WhatsApp number
+    const phone = "6211111111111"; // Replace with your WhatsApp number
 
     const message = `Hello Vintage Timepieces!
 
