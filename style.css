@@ -1,123 +1,380 @@
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Poppins',sans-serif;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
 }
 
-body{
-    background:#f4f6f9;
+body {
+    background: #f5f7fb;
+    color: #333;
+    line-height: 1.6;
 }
 
-header{
+/* =========================
+   HEADER
+========================= */
 
-    background:#1f2937;
-    color:white;
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 
-    padding:25px 8%;
+    background: #1f2937;
+    color: #fff;
 
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    flex-wrap:wrap;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 20px 8%;
 }
 
-header h1{
-    font-size:32px;
+header h1 {
+    font-size: 30px;
 }
 
-.controls{
+nav {
+    display: flex;
+    gap: 30px;
+}
 
-    display:flex;
-    gap:15px;
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #60a5fa;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    height: 90vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    background: linear-gradient(rgba(0, 0, 0, .55),
+            rgba(0, 0, 0, .55)),
+        url("images/hero.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    color: white;
+}
+
+.hero-content {
+    max-width: 700px;
+    padding: 20px;
+}
+
+.hero h2 {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 20px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 35px;
+    border-radius: 10px;
+
+    text-decoration: none;
+
+    background: #2563eb;
+    color: white;
+
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #1d4ed8;
+}
+
+/* =========================
+   SECTION
+========================= */
+
+section {
+    padding: 80px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 38px;
+}
+
+/* =========================
+   ABOUT
+========================= */
+
+.about {
+    background: white;
+    text-align: center;
+}
+
+.about h2 {
+    margin-bottom: 20px;
+    font-size: 38px;
+}
+
+.about p {
+    max-width: 900px;
+    margin: auto;
+    color: #555;
+}
+
+/* =========================
+   SEARCH
+========================= */
+
+.controls {
+
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+
+    flex-wrap: wrap;
+
+    margin-bottom: 40px;
 }
 
 .controls input,
-.controls select{
+.controls select {
 
-    padding:10px 15px;
-    border:none;
-    border-radius:8px;
-    outline:none;
+    padding: 12px 18px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 10px;
+
+    min-width: 250px;
+
+    font-size: 15px;
 }
 
-.catalog{
+/* =========================
+   PRODUCT GRID
+========================= */
 
-    padding:40px 8%;
+.catalog {
 
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-    gap:30px;
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(270px, 1fr));
+
+    gap: 30px;
 }
 
-.card{
+.card {
 
-    background:white;
+    background: white;
 
-    border-radius:15px;
+    border-radius: 15px;
 
-    overflow:hidden;
+    overflow: hidden;
 
-    transition:.3s;
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, .08);
 
-    box-shadow:0 8px 20px rgba(0,0,0,.08);
+    transition: .3s;
 }
 
-.card:hover{
+.card:hover {
 
-    transform:translateY(-8px);
+    transform: translateY(-8px);
 }
 
-.card img{
+.card img {
 
-    width:100%;
-    height:220px;
-    object-fit:cover;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
 }
 
-.content{
+.content {
 
-    padding:20px;
+    padding: 20px;
 }
 
-.category{
+.category {
 
-    color:#3b82f6;
-    font-size:14px;
-    margin-bottom:10px;
+    color: #2563eb;
+    font-size: 14px;
 }
 
-.content h2{
+.content h2 {
 
-    font-size:22px;
-    margin-bottom:10px;
+    margin: 10px 0;
+    font-size: 22px;
 }
 
-.price{
+.price {
 
-    font-size:24px;
-    color:#16a34a;
-    font-weight:bold;
-    margin:15px 0;
+    color: #16a34a;
+
+    font-size: 24px;
+
+    font-weight: bold;
+
+    margin: 15px 0;
 }
 
-button{
+button {
 
-    width:100%;
-    padding:12px;
+    width: 100%;
 
-    background:#2563eb;
+    padding: 12px;
 
-    color:white;
-    border:none;
-    border-radius:8px;
+    border: none;
 
-    cursor:pointer;
+    border-radius: 8px;
 
-    transition:.3s;
+    cursor: pointer;
+
+    background: #2563eb;
+
+    color: white;
+
+    font-size: 16px;
+
+    transition: .3s;
 }
 
-button:hover{
+button:hover {
 
-    background:#1d4ed8;
+    background: #1d4ed8;
+}
+
+/* =========================
+   CONTACT
+========================= */
+
+.contact {
+
+    background: white;
+}
+
+.contact h2 {
+
+    text-align: center;
+
+    margin-bottom: 30px;
+
+    font-size: 38px;
+}
+
+.contact-info {
+
+    text-align: center;
+
+    margin-bottom: 30px;
+
+    line-height: 2;
+}
+
+form {
+
+    max-width: 700px;
+
+    margin: auto;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 20px;
+}
+
+form input,
+form textarea {
+
+    padding: 15px;
+
+    border-radius: 10px;
+
+    border: 1px solid #ccc;
+
+    font-size: 16px;
+
+    resize: none;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+
+    background: #1f2937;
+
+    color: white;
+
+    text-align: center;
+
+    padding: 25px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:768px) {
+
+    header {
+
+        flex-direction: column;
+
+        gap: 20px;
+    }
+
+    nav {
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+        gap: 15px;
+    }
+
+    .hero h2 {
+
+        font-size: 38px;
+    }
+
+    .hero p {
+
+        font-size: 17px;
+    }
+
+    .controls {
+
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .controls input,
+    .controls select {
+
+        width: 100%;
+        max-width: 350px;
+    }
+
 }
