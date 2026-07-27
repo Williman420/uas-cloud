@@ -1,300 +1,548 @@
+/* ===========================
+   GOOGLE FONTS RESET
+=========================== */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
     scroll-behavior: smooth;
 }
 
 body {
-    background: #f5f7fb;
-    color: #333;
-    line-height: 1.6;
+
+    font-family: "Poppins", sans-serif;
+
+    background: #F5F1EA;
+
+    color: #2E2A27;
+
+    overflow-x: hidden;
 }
 
-/* =========================
+/* ===========================
+   COLORS
+
+Cream      #F5F1EA
+Brown      #3E2C23
+Gold       #B08D57
+Dark       #2E2A27
+
+=========================== */
+
+
+/* ===========================
    HEADER
-========================= */
+=========================== */
 
 header {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
 
-    background: #1f2937;
-    color: #fff;
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
 
     display: flex;
+
     justify-content: space-between;
+
     align-items: center;
 
     padding: 20px 8%;
+
+    background: rgba(245, 241, 234, .85);
+
+    backdrop-filter: blur(15px);
+
+    z-index: 1000;
+
+    transition: .3s;
 }
 
-header h1 {
+.logo {
+
     font-size: 30px;
+
+    font-family: "Cormorant Garamond", serif;
+
+    font-weight: bold;
+
+    color: #3E2C23;
+
+    letter-spacing: 2px;
 }
 
 nav {
+
     display: flex;
-    gap: 30px;
+
+    gap: 40px;
 }
 
 nav a {
-    color: white;
+
     text-decoration: none;
+
+    color: #3E2C23;
+
     font-weight: 500;
+
+    position: relative;
+
+    transition: .3s;
+}
+
+nav a::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+
+    bottom: -6px;
+
+    width: 0;
+
+    height: 2px;
+
+    background: #B08D57;
+
     transition: .3s;
 }
 
 nav a:hover {
-    color: #60a5fa;
+
+    color: #B08D57;
 }
 
-/* =========================
+nav a:hover::after {
+
+    width: 100%;
+}
+
+
+/* ===========================
    HERO
-========================= */
+=========================== */
 
 .hero {
-    height: 90vh;
+
+    height: 100vh;
 
     display: flex;
-    justify-content: center;
+
     align-items: center;
 
-    text-align: center;
+    padding: 0 8%;
 
-    background: linear-gradient(rgba(0, 0, 0, .55),
-            rgba(0, 0, 0, .55)),
-        url("images/hero.jpg");
+    background:
+        linear-gradient(rgba(0, 0, 0, .45),
+            rgba(0, 0, 0, .45)),
+        url("images/hero.png");
 
     background-size: cover;
+
     background-position: center;
 
     color: white;
 }
 
-.hero-content {
-    max-width: 700px;
-    padding: 20px;
+.hero-text {
+
+    max-width: 650px;
 }
 
-.hero h2 {
-    font-size: 55px;
+.small-title {
+
+    color: #D4AF37;
+
+    letter-spacing: 4px;
+
+    text-transform: uppercase;
+
     margin-bottom: 20px;
-}
-
-.hero p {
-    font-size: 20px;
-    margin-bottom: 30px;
-}
-
-.btn {
-    display: inline-block;
-    padding: 15px 35px;
-    border-radius: 10px;
-
-    text-decoration: none;
-
-    background: #2563eb;
-    color: white;
-
-    transition: .3s;
-}
-
-.btn:hover {
-    background: #1d4ed8;
-}
-
-/* =========================
-   SECTION
-========================= */
-
-section {
-    padding: 80px 8%;
-}
-
-.section-title {
-    text-align: center;
-    margin-bottom: 40px;
-    font-size: 38px;
-}
-
-/* =========================
-   ABOUT
-========================= */
-
-.about {
-    background: white;
-    text-align: center;
-}
-
-.about h2 {
-    margin-bottom: 20px;
-    font-size: 38px;
-}
-
-.about p {
-    max-width: 900px;
-    margin: auto;
-    color: #555;
-}
-
-/* =========================
-   SEARCH
-========================= */
-
-.controls {
-
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-
-    flex-wrap: wrap;
-
-    margin-bottom: 40px;
-}
-
-.controls input,
-.controls select {
-
-    padding: 12px 18px;
-
-    border: 1px solid #ccc;
-
-    border-radius: 10px;
-
-    min-width: 250px;
 
     font-size: 15px;
 }
 
-/* =========================
+.hero h1 {
+
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: 72px;
+
+    line-height: 1.1;
+
+    margin-bottom: 25px;
+}
+
+.hero p {
+
+    font-size: 18px;
+
+    color: #f3f3f3;
+
+    margin-bottom: 35px;
+}
+
+.btn {
+
+    display: inline-block;
+
+    padding: 16px 38px;
+
+    background: #B08D57;
+
+    color: white;
+
+    text-decoration: none;
+
+    border-radius: 50px;
+
+    transition: .3s;
+
+    font-weight: 600;
+}
+
+.btn:hover {
+
+    background: #8F6F44;
+
+    transform: translateY(-3px);
+}
+
+
+/* ===========================
+   SECTIONS
+=========================== */
+
+section {
+
+    padding: 100px 8%;
+}
+
+section h2 {
+
+    text-align: center;
+
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: 54px;
+
+    color: #3E2C23;
+
+    margin-bottom: 25px;
+}
+
+
+/* ===========================
+   ABOUT
+=========================== */
+
+.about {
+
+    background: white;
+}
+
+.about>p {
+
+    max-width: 800px;
+
+    margin: auto;
+
+    text-align: center;
+
+    color: #666;
+
+    margin-bottom: 70px;
+
+    line-height: 1.9;
+}
+
+
+/* ===========================
+   FEATURES
+=========================== */
+
+.features {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+
+    gap: 30px;
+}
+
+.feature {
+
+    background: #FAF8F5;
+
+    border-radius: 18px;
+
+    padding: 40px 25px;
+
+    text-align: center;
+
+    transition: .35s;
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .05);
+}
+
+.feature:hover {
+
+    transform: translateY(-10px);
+
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .12);
+}
+
+.feature i {
+
+    font-size: 45px;
+
+    color: #B08D57;
+
+    margin-bottom: 20px;
+}
+
+.feature h3 {
+
+    margin-bottom: 15px;
+
+    font-size: 24px;
+
+    font-family: "Cormorant Garamond", serif;
+}
+
+.feature p {
+
+    color: #666;
+
+    line-height: 1.7;
+}
+
+
+/* ===========================
+   PRODUCTS
+=========================== */
+
+.products {
+
+    background: #F5F1EA;
+}
+
+.controls {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 20px;
+
+    flex-wrap: wrap;
+
+    margin-bottom: 60px;
+}
+
+.controls input {
+
+    width: 350px;
+
+    padding: 15px 20px;
+
+    border: none;
+
+    border-radius: 50px;
+
+    outline: none;
+
+    font-size: 15px;
+
+    background: white;
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .05);
+}
+
+.controls select {
+
+    padding: 15px 25px;
+
+    border: none;
+
+    border-radius: 50px;
+
+    outline: none;
+
+    background: white;
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .05);
+
+    cursor: pointer;
+}
+
+
+/* ===========================
    PRODUCT GRID
-========================= */
+=========================== */
 
 .catalog {
 
     display: grid;
 
     grid-template-columns:
-        repeat(auto-fit, minmax(270px, 1fr));
+        repeat(auto-fit, minmax(300px, 1fr));
 
-    gap: 30px;
+    gap: 35px;
 }
 
+/* ===========================
+   PRODUCT CARD
+=========================== */
+
 .card {
-
     background: white;
-
-    border-radius: 15px;
-
+    border-radius: 20px;
     overflow: hidden;
-
-    box-shadow:
-        0 10px 25px rgba(0, 0, 0, .08);
-
-    transition: .3s;
+    transition: .35s;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, .08);
+    position: relative;
 }
 
 .card:hover {
-
-    transform: translateY(-8px);
+    transform: translateY(-10px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, .15);
 }
 
 .card img {
-
     width: 100%;
-    height: 220px;
+    height: 320px;
     object-fit: cover;
+    transition: .4s;
+}
+
+.card:hover img {
+    transform: scale(1.08);
+}
+
+.badge {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: #B08D57;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
 }
 
 .content {
-
-    padding: 20px;
+    padding: 25px;
 }
 
-.category {
+/* Updated selector: replaced .content h3 with .content h2 to match JavaScript template */
+.content h2 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 32px;
+    margin-bottom: 8px;
+    color: #3E2C23;
+}
 
-    color: #2563eb;
+/* Styled .description replacing .model */
+.description {
+    color: #777;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    color: #666;
     font-size: 14px;
 }
 
-.content h2 {
-
-    margin: 10px 0;
-    font-size: 22px;
+.rating {
+    color: #D4AF37;
+    margin-bottom: 15px;
 }
 
 .price {
-
-    color: #16a34a;
-
-    font-size: 24px;
-
+    font-size: 28px;
+    color: #3E2C23;
     font-weight: bold;
-
-    margin: 15px 0;
+    margin-bottom: 20px;
 }
 
-button {
-
+.card button {
     width: 100%;
-
-    padding: 12px;
-
     border: none;
-
-    border-radius: 8px;
-
-    cursor: pointer;
-
-    background: #2563eb;
-
+    padding: 15px;
+    background: #3E2C23;
     color: white;
-
-    font-size: 16px;
-
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 15px;
     transition: .3s;
 }
 
-button:hover {
-
-    background: #1d4ed8;
+.card button:hover {
+    background: #B08D57;
 }
 
-/* =========================
+/* ===========================
    CONTACT
-========================= */
+=========================== */
 
 .contact {
 
     background: white;
 }
 
-.contact h2 {
+.contact-container {
 
-    text-align: center;
+    display: grid;
 
-    margin-bottom: 30px;
+    grid-template-columns: 1fr 1fr;
 
-    font-size: 38px;
+    gap: 60px;
+
+    margin-top: 50px;
 }
 
-.contact-info {
+.contact .info {
 
-    text-align: center;
+    display: flex;
 
-    margin-bottom: 30px;
+    flex-direction: column;
 
-    line-height: 2;
+    gap: 25px;
+
+    font-size: 18px;
+}
+
+.contact .info p {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+}
+
+.contact .info i {
+
+    color: #B08D57;
+
+    font-size: 22px;
 }
 
 form {
-
-    max-width: 700px;
-
-    margin: auto;
 
     display: flex;
 
@@ -306,37 +554,139 @@ form {
 form input,
 form textarea {
 
-    padding: 15px;
+    border: none;
 
-    border-radius: 10px;
+    background: #F7F7F7;
 
-    border: 1px solid #ccc;
+    padding: 18px;
 
-    font-size: 16px;
+    border-radius: 12px;
+
+    outline: none;
+
+    font-size: 15px;
+}
+
+form textarea {
 
     resize: none;
 }
 
-/* =========================
+form button {
+
+    border: none;
+
+    padding: 18px;
+
+    background: #3E2C23;
+
+    color: white;
+
+    border-radius: 50px;
+
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+form button:hover {
+
+    background: #B08D57;
+}
+
+
+/* ===========================
    FOOTER
-========================= */
+=========================== */
 
 footer {
 
-    background: #1f2937;
+    background: #2B211B;
 
     color: white;
 
     text-align: center;
 
-    padding: 25px;
+    padding: 70px 20px;
 }
 
-/* =========================
-   RESPONSIVE
-========================= */
+footer h3 {
 
-@media(max-width:768px) {
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: 40px;
+
+    margin-bottom: 10px;
+}
+
+footer p {
+
+    color: #d6d6d6;
+
+    margin: 10px 0;
+}
+
+.social {
+
+    margin: 30px 0;
+}
+
+.social i {
+
+    width: 50px;
+
+    height: 50px;
+
+    line-height: 50px;
+
+    border-radius: 50%;
+
+    background: #3E2C23;
+
+    margin: 0 10px;
+
+    cursor: pointer;
+
+    transition: .3s;
+
+    font-size: 20px;
+}
+
+.social i:hover {
+
+    background: #B08D57;
+
+    transform: translateY(-5px);
+}
+
+
+/* ===========================
+   SCROLLBAR
+=========================== */
+
+::-webkit-scrollbar {
+
+    width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+
+    background: #B08D57;
+
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-track {
+
+    background: #F5F1EA;
+}
+
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media(max-width:900px) {
 
     header {
 
@@ -351,30 +701,48 @@ footer {
 
         justify-content: center;
 
-        gap: 15px;
+        gap: 20px;
     }
 
-    .hero h2 {
+    .hero {
 
-        font-size: 38px;
+        text-align: center;
+
+        justify-content: center;
     }
 
-    .hero p {
+    .hero h1 {
 
-        font-size: 17px;
+        font-size: 48px;
     }
 
-    .controls {
+    .contact-container {
 
-        flex-direction: column;
-        align-items: center;
+        grid-template-columns: 1fr;
     }
 
-    .controls input,
-    .controls select {
+}
+
+@media(max-width:600px) {
+
+    section {
+
+        padding: 80px 6%;
+    }
+
+    .hero h1 {
+
+        font-size: 40px;
+    }
+
+    .controls input {
 
         width: 100%;
-        max-width: 350px;
+    }
+
+    .catalog {
+
+        grid-template-columns: 1fr;
     }
 
 }

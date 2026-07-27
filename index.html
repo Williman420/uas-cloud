@@ -4,128 +4,219 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TechStore Catalog</title>
+    <title>Eternal Ticks</title>
 
     <link rel="stylesheet" href="style.css">
 
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
         rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body>
 
-    <!-- Navigation -->
+    <!-- ================= NAVBAR ================= -->
+
     <header>
 
-        <h1>TechStore</h1>
+        <div class="logo">
+            Eternal Ticks
+        </div>
 
         <nav>
+
             <a href="#home">Beranda</a>
-            <a href="#profile">Profil</a>
-            <a href="#products">Informasi Utama</a>
+            <a href="#about">Profil</a>
+            <a href="#collection">Informasi Utama</a>
             <a href="#contact">Kontak</a>
+
         </nav>
 
     </header>
 
-    <!-- Home -->
-    <section id="home" class="hero">
+    <!-- ================= HERO ================= -->
 
-        <div class="hero-content">
-            <h2>Welcome to TechStore</h2>
+    <section class="hero" id="home">
 
-            <p>
-                Find the latest laptops, smartphones,
-                and accessories at affordable prices.
+        <div class="hero-text">
+
+            <p class="small-title">
+                Eternal Ticks
             </p>
 
-            <a href="#products" class="btn">
-                Shop Now
+            <h1>
+                Curating Authentic
+                <br>
+                Vintage Seiko Watches
+            </h1>
+
+            <p>
+                Discover carefully selected Seiko timepieces
+                from the 1960s, 70s, and 80s.
+            </p>
+
+            <a href="#collection" class="btn">
+                Explore Collection
             </a>
+
         </div>
 
     </section>
 
-    <!-- Profile -->
-    <section id="profile" class="about">
+    <!-- ================= ABOUT ================= -->
 
-        <h2>About Us</h2>
+    <section class="about" id="about">
+
+        <h2>Our Story</h2>
 
         <p>
-            TechStore is an online technology store that provides
-            high-quality laptops, smartphones, gaming equipment,
-            and accessories.
+            Eternal Ticks is dedicated to preserving
+            the craftsmanship of iconic Seiko watches.
 
-            Our mission is to offer the best products,
-            competitive prices, and excellent customer service.
+            Every piece is inspected for authenticity,
+            condition, and historical value before joining
+            our collection.
         </p>
 
-    </section>
+        <div class="features">
 
-    <!-- Products -->
-    <section id="products">
+            <div class="feature">
 
-        <h2 class="section-title">
-            Our Products
-        </h2>
+                <i class="fa-solid fa-award"></i>
 
-        <div class="controls">
+                <h3>Authentic</h3>
 
-            <input type="text" id="search" placeholder="Search products...">
+                <p>
+                    Genuine vintage watches from
+                    trusted sources.
+                </p>
 
-            <select id="category">
+            </div>
 
-                <option value="all">All Categories</option>
-                <option value="Laptop">Laptop</option>
-                <option value="Phone">Phone</option>
-                <option value="Accessory">Accessory</option>
+            <div class="feature">
 
-            </select>
+                <i class="fa-solid fa-gem"></i>
+
+                <h3>Premium Quality</h3>
+
+                <p>
+                    Carefully restored while maintaining
+                    originality.
+                </p>
+
+            </div>
+
+            <div class="feature">
+
+                <i class="fa-solid fa-truck-fast"></i>
+
+                <h3>Worldwide Shipping</h3>
+
+                <p>
+                    Safe delivery for every collector.
+                </p>
+
+            </div>
+
+            <div class="feature">
+
+                <i class="fa-solid fa-shield"></i>
+
+                <h3>Warranty</h3>
+
+                <p>
+                    Authenticity guarantee on
+                    every purchase.
+                </p>
+
+            </div>
 
         </div>
 
-        <section class="catalog" id="catalog">
-        </section>
+    </section>
+
+    <!-- ================= COLLECTION ================= -->
+
+    <section class="products" id="collection">
+
+        <h2>Vintage Collection</h2>
+
+   
+
+        <div class="catalog" id="catalog"></div>
 
     </section>
 
-    <!-- Contact -->
-    <section id="contact" class="contact">
+    <!-- ================= CONTACT ================= -->
+
+    <section class="contact" id="contact">
 
         <h2>Contact Us</h2>
 
-        <div class="contact-info">
+        <div class="contact-container">
 
-            <p><strong>📍 Address:</strong> Denpasar, Bali</p>
+            <div class="info">
 
-            <p><strong>📞 Phone:</strong> +62 812-3456-7890</p>
+                <p>
+                    <i class="fa-solid fa-location-dot"></i>
+                    Denpasar, Bali
+                </p>
 
-            <p><strong>✉ Email:</strong> support@techstore.com</p>
+                <p>
+                    <i class="fa-solid fa-phone"></i>
+                    +62 812 3456 7890
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-envelope"></i>
+                    info@vintagetimepieces.com
+                </p>
+
+            </div>
+
+            <form>
+
+                <input type="text" placeholder="Your Name">
+
+                <input type="email" placeholder="Email">
+
+                <textarea rows="6" placeholder="Message"></textarea>
+
+                <button type="submit">
+                    Send Message
+                </button>
+
+            </form>
 
         </div>
 
-        <form>
-
-            <input type="text" placeholder="Your Name" required>
-
-            <input type="email" placeholder="Your Email" required>
-
-            <textarea rows="5" placeholder="Your Message" required></textarea>
-
-            <button type="submit">
-                Send Message
-            </button>
-
-        </form>
-
     </section>
 
-    <!-- Footer -->
+    <!-- ================= FOOTER ================= -->
+
     <footer>
 
+        <h3>Vintage Timepieces</h3>
+
         <p>
-            © 2026 TechStore. All Rights Reserved.
+            Timeless Craftsmanship Since 1968
+        </p>
+
+        <div class="social">
+
+            <i class="fab fa-instagram"></i>
+            <i class="fab fa-facebook"></i>
+            <i class="fab fa-x-twitter"></i>
+
+        </div>
+
+        <p>
+            © 2026 Vintage Timepieces
         </p>
 
     </footer>

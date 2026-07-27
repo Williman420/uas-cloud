@@ -1,109 +1,82 @@
 const products = [
-
-{
-    name:"Gaming Laptop",
-    category:"Laptop",
-    price:1299,
-    image:"images/laptop.jpg"
-},
-
-{
-    name:"Wireless Headphones",
-    category:"Accessory",
-    price:149,
-    image:"images/headphones.jpg"
-},
-
-{
-    name:"Smartphone Pro",
-    category:"Phone",
-    price:899,
-    image:"images/phone.jpg"
-},
-
-{
-    name:"Smart Watch",
-    category:"Accessory",
-    price:249,
-    image:"images/watch.jpg"
-},
-
-{
-    name:"Business Laptop",
-    category:"Laptop",
-    price:1099,
-    image:"images/laptop.jpg"
-},
-
-{
-    name:"Android Phone",
-    category:"Phone",
-    price:699,
-    image:"images/phone.jpg"
-}
-
+  {
+    name: "Seiko 6139 Pogue",
+    desc: "Iconic automatic flyback chronograph with yellow sunburst dial.",
+    year: "1972",
+    condition: "Excellent",
+    price: 2450,
+    image: "images/seiko1.png",
+  },
+  {
+    name: "Seiko 7016-5001 Monaco",
+    desc: "Square TV-case automatic flyback chronograph with stacked sub-dial.",
+    year: "1969",
+    condition: "Very Good",
+    price: 1850,
+    image: "images/seikoMonaco.png",
+  },
+  {
+    name: "King Seiko 45KS",
+    desc: "Hi-Beat 36,000 vph manual wind with sharp Zaratsu polished case.",
+    year: "1969",
+    condition: "Very Good",
+    price: 1850,
+    image: "images/seiko3.png",
+  },
+  {
+    name: "Seiko 5 Sports Speed-Timer",
+    desc: "JDM vintage flyback chronograph featuring blue/teal sunburst dial.",
+    year: "1972",
+    condition: "Very Good",
+    price: 1200,
+    image: "images/seiko4.png",
+  },
 ];
 
-const catalog=document.getElementById("catalog");
+const catalog = document.getElementById("catalog");
 
-function display(items){
+function display(items) {
+  catalog.innerHTML = "";
 
-    catalog.innerHTML="";
-
-    items.forEach(product=>{
-
-        catalog.innerHTML+=`
-
+  items.forEach((product) => {
+    catalog.innerHTML += `
         <div class="card">
-
-            <img src="${product.image}" alt="">
-
+            <img src="${product.image}" alt="${product.name}">
             <div class="content">
-
-                <p class="category">${product.category}</p>
-
                 <h2>${product.name}</h2>
-
+                <p class="description">${product.desc}</p>
                 <div class="price">$${product.price}</div>
-
                 <button onclick="alert('${product.name} added to cart!')">
                     Add to Cart
                 </button>
-
             </div>
-
         </div>
-
         `;
-
-    });
-
+  });
 }
 
 display(products);
 
-const search=document.getElementById("search");
-const category=document.getElementById("category");
+const search = document.getElementById("search");
+const category = document.getElementById("category");
 
-function filterProducts(){
+function filterProducts() {
+  const text = search.value.toLowerCase();
+  const cat = category.value;
 
-    const text=search.value.toLowerCase();
-    const cat=category.value;
+  const filtered = products.filter((product) => {
+    // Search now matches against both name and description
+    const matchesNameOrDesc =
+      product.name.toLowerCase().includes(text) ||
+      product.desc.toLowerCase().includes(text);
 
-    const filtered=products.filter(product=>{
+    const matchesCategory = cat === "all" || product.category === cat;
 
-        const matchesName=product.name.toLowerCase().includes(text);
+    return matchesNameOrDesc && matchesCategory;
+  });
 
-        const matchesCategory=
-            cat==="all" || product.category===cat;
-
-        return matchesName && matchesCategory;
-
-    });
-
-    display(filtered);
-
+  display(filtered);
 }
 
-search.addEventListener("input",filterProducts);
-category.addEventListener("change",filterProducts);
+search.addEventListener("input", filterProducts);
+category.addEventListener("change", filterProducts);
