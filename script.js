@@ -46,8 +46,8 @@ function display(items) {
                 <h2>${product.name}</h2>
                 <p class="description">${product.desc}</p>
                 <div class="price">$${product.price}</div>
-                <button onclick="alert('${product.name} added to cart!')">
-                    Add to Cart
+                <button onclick="contactWhatsApp('${product.name}', ${product.price})">
+                  Inquire on WhatsApp
                 </button>
             </div>
         </div>
@@ -59,6 +59,27 @@ display(products);
 
 const search = document.getElementById("search");
 const category = document.getElementById("category");
+
+function contactWhatsApp(name, price) {
+
+    const phone = "6281234567890"; // Replace with your WhatsApp number
+
+    const message = `Hello Vintage Timepieces!
+
+I'm interested in this watch:
+
+⌚ ${name}
+💰 $${price.toLocaleString("en-US")}
+
+Is it still available?
+
+Thank you.`;
+
+    window.open(
+        `https://wa.me/${phone}?text=${encodeURIComponent(message)}`,
+        "_blank"
+    );
+}
 
 function filterProducts() {
   const text = search.value.toLowerCase();
